@@ -1,0 +1,112 @@
+/* Reuse the styles from signin/page.module.css */
+@import '../signin/page.module.css';
+
+.signupLink {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.signupLinkText {
+  color: #4b5563;
+}
+
+.signupLinkAction {
+  color: #16a34a;
+  text-decoration: underline;
+  margin-left: 0.25rem;
+}
+
+.coatOfArms {
+  width: 18rem;
+  height: 4rem;
+  margin-bottom: 1rem;
+  object-fit: contain;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  padding: 1.5rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 1100px;
+  background-color: white;
+  border-radius: 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  overflow: hidden;
+  min-height: 450px;
+}
+
+.greenCardSection {
+  width: 40%;
+  background-color: #0c6c0f;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  border-top-left-radius: 2.5rem;
+  border-bottom-left-radius: 2.5rem;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.leftSectionContent {
+  z-index: 10;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.welcomeText {
+  font-size: 1.75rem;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.welcomeHighlight {
+  color: #f59e0b;
+}
+
+.description {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-top: 0.75rem;
+}
+
+.africanPatternOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background-image: url('/assets/african_pattern.png');
+  background-size: cover;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}
+
+.signUpSection {
+  width: 60%;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+  border-top-right-radius: 2.5rem;
+  border-bottom-right-radius: 2.5rem;
+}
