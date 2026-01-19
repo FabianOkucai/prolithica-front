@@ -31,27 +31,17 @@ export default function ProjectsPage() {
   })
 
   const getStatusColor = (status: string) => {
-    switch (status) {
-      case "In Progress": return "text-yellow-800 bg-yellow-100 border border-yellow-200"
-      case "Completed": return "text-green-800 bg-green-100 border border-green-200"
-      case "Overdue": return "text-red-800 bg-red-100 border border-red-200"
-      default: return "text-gray-800 bg-gray-100 border border-gray-200"
-    }
+    return "text-gray-700 bg-white border border-gray-200 shadow-sm"
   }
 
   const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case "High": return "text-red-800 bg-red-100 border border-red-200"
-      case "Medium": return "text-yellow-800 bg-yellow-100 border border-yellow-200"
-      case "Low": return "text-green-800 bg-green-100 border border-green-200"
-      default: return "text-gray-800 bg-gray-100 border border-gray-200"
-    }
+    return "text-gray-700 bg-white border border-gray-200 shadow-sm"
   }
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="flex h-screen bg-white overflow-hidden">
       <Sidebar />
-      <main className="flex-1 p-4 md:p-8">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto h-full scrollbar-hide">
         <div className="mb-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
             <div>
@@ -62,7 +52,7 @@ export default function ProjectsPage() {
               <div className="flex items-center text-sm text-gray-500 bg-white px-4 py-2 rounded-full shadow-sm">
                 <span className="text-gray-700">Home</span>
                 <span className="mx-2">/</span>
-                <span className="text-blue-600 font-medium">Projects</span>
+                <span className="text-green-600 font-medium">Projects</span>
               </div>
               <button className="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-2xl font-medium hover:shadow-lg transition-all duration-200 flex items-center">
                 <Plus className="w-5 h-5 mr-2" />
@@ -88,7 +78,7 @@ export default function ProjectsPage() {
           </div>
 
           <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
-            <div className="p-4 md:p-6 border-b border-gray-100 bg-gradient-to-r from-green-50 to-emerald-50">
+            <div className="p-4 md:p-6 border-b border-gray-100 bg-white">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
                   <div className="relative w-full sm:w-auto">
@@ -98,13 +88,13 @@ export default function ProjectsPage() {
                       placeholder="Search projects..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-12 pr-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white shadow-sm w-full sm:w-80"
+                      className="pl-12 pr-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-white shadow-sm w-full sm:w-80"
                     />
                   </div>
                   <select
                     value={selectedStatus}
                     onChange={(e) => setSelectedStatus(e.target.value)}
-                    className="px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white shadow-sm w-full sm:w-auto"
+                    className="px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-white shadow-sm w-full sm:w-auto"
                   >
                     <option value="">All Status</option>
                     <option value="In Progress">In Progress</option>
@@ -134,7 +124,7 @@ export default function ProjectsPage() {
                             <MoreHorizontal className="w-5 h-5" />
                           </button>
                         </div>
-                        
+
                         <div className="flex flex-wrap items-center gap-4 mb-4">
                           <span className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(project.status)}`}>
                             {project.status}
@@ -161,9 +151,9 @@ export default function ProjectsPage() {
                           </div>
                           <div className="flex items-center space-x-3">
                             <div className="text-sm font-medium text-gray-700">{project.progress}%</div>
-                            <div className="w-24 bg-gray-200 rounded-full h-2">
-                              <div 
-                                className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full transition-all duration-300"
+                            <div className="w-24 bg-gray-100 rounded-full h-2">
+                              <div
+                                className="bg-green-600 h-2 rounded-full transition-all duration-300"
                                 style={{ width: `${project.progress}%` }}
                               ></div>
                             </div>

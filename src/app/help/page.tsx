@@ -6,10 +6,10 @@ import { Button } from "@/components/ui/Button"
 import { Badge } from "@/components/ui/Badge"
 import { Search, SearchWithSuggestions } from "@/components/ui/Search"
 import { EmptySearch } from "@/components/ui/EmptyState"
-import { 
-  QuestionMarkCircleIcon, 
-  BookOpenIcon, 
-  VideoCameraIcon, 
+import {
+  QuestionMarkCircleIcon,
+  BookOpenIcon,
+  VideoCameraIcon,
   ChatBubbleLeftRightIcon,
   PhoneIcon,
   EnvelopeIcon,
@@ -19,7 +19,7 @@ import {
   HandThumbUpIcon,
   HandThumbDownIcon
 } from '@heroicons/react/24/outline'
-import { 
+import {
   StarIcon as StarIconSolid
 } from '@heroicons/react/24/solid'
 
@@ -42,14 +42,14 @@ export default function HelpPage() {
       title: "Getting Started Guide",
       description: "Learn the basics of using the Parliament Workflow system",
       icon: <BookOpenIcon className="w-6 h-6" />,
-      color: "bg-blue-50 border-blue-100",
+      color: "bg-green-50 border-green-100",
       href: "/help/getting-started"
     },
     {
-      title: "Video Tutorials", 
+      title: "Video Tutorials",
       description: "Watch step-by-step video guides for common tasks",
       icon: <VideoCameraIcon className="w-6 h-6" />,
-      color: "bg-purple-50 border-purple-100",
+      color: "bg-green-50 border-green-100",
       href: "/help/videos"
     },
     {
@@ -63,7 +63,7 @@ export default function HelpPage() {
       title: "Contact Support",
       description: "Reach out via phone or email for assistance",
       icon: <PhoneIcon className="w-6 h-6" />,
-      color: "bg-orange-50 border-orange-100", 
+      color: "bg-orange-50 border-orange-100",
       href: "/help/contact"
     }
   ]
@@ -122,12 +122,12 @@ export default function HelpPage() {
   ]
 
   const filteredFaqs = faqs.filter(faq => {
-    const matchesSearch = searchQuery === "" || 
+    const matchesSearch = searchQuery === "" ||
       faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
       faq.answer.toLowerCase().includes(searchQuery.toLowerCase())
-    
+
     const matchesCategory = selectedCategory === "all" || faq.category === selectedCategory
-    
+
     return matchesSearch && matchesCategory
   })
 
@@ -150,10 +150,10 @@ export default function HelpPage() {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex h-screen bg-white overflow-hidden">
       <Sidebar />
-      
-      <main className="flex-1 lg:ml-0">
+
+      <main className="flex-1 lg:ml-0 overflow-y-auto h-full scrollbar-hide">
         <div className="p-4 lg:p-8 max-w-7xl mx-auto">
           {/* Header */}
           <div className="mb-8 animate-fade-in">
@@ -166,7 +166,7 @@ export default function HelpPage() {
                   Find answers, tutorials, and get the help you need.
                 </p>
               </div>
-              
+
               <div className="flex items-center gap-3">
                 <Button size="sm" className="bg-green-600 hover:bg-green-700 rounded-3xl">
                   Contact Support
@@ -195,8 +195,8 @@ export default function HelpPage() {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {quickActions.map((action, index) => (
-                <Card 
-                  key={index} 
+                <Card
+                  key={index}
                   className={`${action.color} border-2 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer`}
                 >
                   <CardContent className="p-6">
@@ -207,7 +207,7 @@ export default function HelpPage() {
                     <CardDescription className="text-gray-600 mb-4">
                       {action.description}
                     </CardDescription>
-                    <div className="flex items-center text-blue-600 font-medium text-sm">
+                    <div className="flex items-center text-green-600 font-medium text-sm">
                       Learn more
                       <ChevronRightIcon className="w-4 h-4 ml-1" />
                     </div>
@@ -230,15 +230,14 @@ export default function HelpPage() {
                       <button
                         key={category.id}
                         onClick={() => setSelectedCategory(category.id)}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-2xl text-left transition-all duration-200 ${
-                          selectedCategory === category.id
-                            ? 'bg-green-50 text-green-700 font-medium border border-green-200'
-                            : 'text-gray-700 hover:bg-gray-50'
-                        }`}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-2xl text-left transition-all duration-200 ${selectedCategory === category.id
+                          ? 'bg-green-50 text-green-700 font-medium border border-green-200'
+                          : 'text-gray-700 hover:bg-gray-50'
+                          }`}
                       >
                         <span>{category.label}</span>
-                        <Badge 
-                          variant={selectedCategory === category.id ? 'info' : 'default'} 
+                        <Badge
+                          variant={selectedCategory === category.id ? 'info' : 'default'}
                           size="sm"
                         >
                           {category.count}
@@ -269,7 +268,7 @@ export default function HelpPage() {
                   ) : (
                     <div className="space-y-4">
                       {filteredFaqs.map((faq, index) => (
-                        <div 
+                        <div
                           key={faq.id}
                           className="border border-gray-200 rounded-3xl overflow-hidden transition-all duration-200 hover:shadow-lg"
                         >
@@ -289,13 +288,12 @@ export default function HelpPage() {
                                 <span>{faq.helpful} people found this helpful</span>
                               </div>
                             </div>
-                            <ChevronRightIcon 
-                              className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${
-                                expandedFaq === faq.id ? 'rotate-90' : ''
-                              }`} 
+                            <ChevronRightIcon
+                              className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${expandedFaq === faq.id ? 'rotate-90' : ''
+                                }`}
                             />
                           </button>
-                          
+
                           {expandedFaq === faq.id && (
                             <div className="px-6 pb-6 animate-slide-up">
                               <div className="pt-4 border-t border-gray-100">
@@ -324,7 +322,7 @@ export default function HelpPage() {
               </Card>
 
               {/* Contact Support */}
-              <Card className="mt-8 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-100">
+              <Card className="mt-8 bg-white border border-green-100">
                 <CardContent className="p-8 text-center">
                   <div className="w-16 h-16 bg-green-100 rounded-3xl flex items-center justify-center mx-auto mb-4">
                     <ChatBubbleLeftRightIcon className="w-8 h-8 text-green-600" />

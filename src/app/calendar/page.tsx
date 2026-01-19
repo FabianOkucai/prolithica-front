@@ -8,16 +8,16 @@ export default function CalendarPage() {
   const [selectedView, setSelectedView] = useState("month")
 
   const stats = [
-    { icon: <CalendarIcon className="w-6 h-6 text-gray-700" />, value: 24, label: "This Month", color: "bg-white", bgColor: "bg-gray-50" },
-    { icon: <Clock className="w-6 h-6 text-gray-700" />, value: 8, label: "Today", color: "bg-white", bgColor: "bg-gray-50" },
-    { icon: <Users className="w-6 h-6 text-gray-700" />, value: 156, label: "Attendees", color: "bg-white", bgColor: "bg-gray-50" },
-    { icon: <MapPin className="w-6 h-6 text-gray-700" />, value: 12, label: "Venues", color: "bg-white", bgColor: "bg-gray-50" }
+    { icon: <CalendarIcon className="w-6 h-6 text-green-600" />, value: 24, label: "This Month", color: "bg-green-50", bgColor: "bg-white" },
+    { icon: <Clock className="w-6 h-6 text-green-600" />, value: 8, label: "Today", color: "bg-green-50", bgColor: "bg-white" },
+    { icon: <Users className="w-6 h-6 text-green-600" />, value: 156, label: "Attendees", color: "bg-green-50", bgColor: "bg-white" },
+    { icon: <MapPin className="w-6 h-6 text-green-600" />, value: 12, label: "Venues", color: "bg-green-50", bgColor: "bg-white" }
   ]
 
   const events = [
-    { id: 1, title: "Budget Committee Meeting", time: "09:00 AM", duration: "2 hours", location: "Conference Room A", attendees: 12, type: "meeting", color: "bg-blue-500" },
+    { id: 1, title: "Budget Committee Meeting", time: "09:00 AM", duration: "2 hours", location: "Conference Room A", attendees: 12, type: "meeting", color: "bg-green-500" },
     { id: 2, title: "Parliamentary Session", time: "02:00 PM", duration: "3 hours", location: "Main Hall", attendees: 45, type: "session", color: "bg-green-500" },
-    { id: 3, title: "Finance Review", time: "04:30 PM", duration: "1 hour", location: "Room B", attendees: 8, type: "review", color: "bg-purple-500" },
+    { id: 3, title: "Finance Review", time: "04:30 PM", duration: "1 hour", location: "Room B", attendees: 8, type: "review", color: "bg-green-500" },
     { id: 4, title: "Staff Training", time: "10:00 AM", duration: "4 hours", location: "Training Center", attendees: 25, type: "training", color: "bg-orange-500" }
   ]
 
@@ -29,9 +29,9 @@ export default function CalendarPage() {
   ]
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="flex h-screen bg-white overflow-hidden">
       <Sidebar />
-      <main className="flex-1 p-4 md:p-8">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto h-full scrollbar-hide">
         <div className="mb-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
             <div>
@@ -42,7 +42,7 @@ export default function CalendarPage() {
               <div className="flex items-center text-sm text-gray-500 bg-white px-4 py-2 rounded-full shadow-sm">
                 <span className="text-gray-700">Home</span>
                 <span className="mx-2">/</span>
-                <span className="text-blue-600 font-medium">Calendar</span>
+                <span className="text-green-600 font-medium">Calendar</span>
               </div>
               <button className="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-2xl font-medium hover:shadow-lg transition-all duration-200 flex items-center">
                 <Plus className="w-5 h-5 mr-2" />
@@ -70,7 +70,7 @@ export default function CalendarPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Calendar View */}
             <div className="lg:col-span-2 bg-white rounded-3xl shadow-xl border border-green-200 overflow-hidden">
-              <div className="p-6 border-b border-gray-100 bg-gradient-to-r from-green-50 to-emerald-50">
+              <div className="p-6 border-b border-gray-100 bg-white">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-xl font-bold text-gray-900">December 2024</h3>
                   <div className="flex items-center space-x-2">
@@ -86,11 +86,10 @@ export default function CalendarPage() {
                   {["Month", "Week", "Day"].map((view) => (
                     <button
                       key={view}
-                      className={`px-4 py-2 rounded-2xl font-medium transition-all duration-200 ${
-                        selectedView === view.toLowerCase() 
-                          ? "bg-blue-500 text-white shadow-lg" 
-                          : "bg-white text-gray-600 hover:bg-blue-50"
-                      }`}
+                      className={`px-4 py-2 rounded-2xl font-medium transition-all duration-200 ${selectedView === view.toLowerCase()
+                        ? "bg-green-500 text-white shadow-lg"
+                        : "bg-white text-gray-600 hover:bg-green-50"
+                        }`}
                       onClick={() => setSelectedView(view.toLowerCase())}
                     >
                       {view}
@@ -98,7 +97,7 @@ export default function CalendarPage() {
                   ))}
                 </div>
               </div>
-              
+
               <div className="p-6">
                 <div className="grid grid-cols-7 gap-2 mb-4">
                   {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
@@ -113,19 +112,18 @@ export default function CalendarPage() {
                     const isCurrentMonth = day > 0 && day <= 31
                     const isToday = day === 12
                     const hasEvent = [5, 12, 18, 25].includes(day)
-                    
+
                     return (
                       <div
                         key={i}
-                        className={`aspect-square flex items-center justify-center text-sm rounded-2xl transition-all duration-200 cursor-pointer ${
-                          isCurrentMonth
-                            ? isToday
-                              ? "bg-blue-500 text-white font-bold shadow-lg"
-                              : hasEvent
+                        className={`aspect-square flex items-center justify-center text-sm rounded-2xl transition-all duration-200 cursor-pointer ${isCurrentMonth
+                          ? isToday
+                            ? "bg-green-500 text-white font-bold shadow-lg"
+                            : hasEvent
                               ? "bg-green-100 text-green-800 font-medium hover:bg-green-200"
                               : "text-gray-700 hover:bg-gray-100"
-                            : "text-gray-300"
-                        }`}
+                          : "text-gray-300"
+                          }`}
                       >
                         {isCurrentMonth ? day : ""}
                         {hasEvent && isCurrentMonth && !isToday && (
@@ -174,12 +172,12 @@ export default function CalendarPage() {
                 <h3 className="text-lg font-bold text-gray-900 mb-4">Upcoming</h3>
                 <div className="space-y-3">
                   {upcomingEvents.map((event, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl">
+                    <div key={index} className="flex items-center justify-between p-3 bg-white border border-gray-100 rounded-2xl">
                       <div>
                         <div className="font-medium text-gray-900 text-sm">{event.title}</div>
                         <div className="text-xs text-gray-600">{event.date} at {event.time}</div>
                       </div>
-                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                     </div>
                   ))}
                 </div>

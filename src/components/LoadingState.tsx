@@ -201,7 +201,7 @@ export const PulseLoader: React.FC<{ className?: string }> = ({ className = '' }
     {Array.from({ length: 3 }).map((_, index) => (
       <div
         key={index}
-        className="w-2 h-2 bg-blue-600 rounded-full animate-pulse-subtle"
+        className="w-2 h-2 bg-green-600 rounded-full animate-pulse-subtle"
         style={{ animationDelay: `${index * 200}ms` }}
       />
     ))}

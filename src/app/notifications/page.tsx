@@ -8,16 +8,16 @@ export default function NotificationsPage() {
   const [selectedType, setSelectedType] = useState("")
 
   const stats = [
-    { icon: <Bell className="w-6 h-6 text-gray-700" />, value: 47, label: "Total Notifications", color: "bg-white", bgColor: "bg-gray-50" },
-    { icon: <AlertTriangle className="w-6 h-6 text-gray-700" />, value: 12, label: "Urgent", color: "bg-white", bgColor: "bg-gray-50" },
-    { icon: <Info className="w-6 h-6 text-gray-700" />, value: 23, label: "Information", color: "bg-white", bgColor: "bg-gray-50" },
-    { icon: <CheckCircle className="w-6 h-6 text-gray-700" />, value: 12, label: "Read", color: "bg-white", bgColor: "bg-gray-50" }
+    { icon: <Bell className="w-6 h-6 text-green-600" />, value: 47, label: "Total Notifications", color: "bg-green-50", bgColor: "bg-white" },
+    { icon: <AlertTriangle className="w-6 h-6 text-green-600" />, value: 12, label: "Urgent", color: "bg-green-50", bgColor: "bg-white" },
+    { icon: <Info className="w-6 h-6 text-green-600" />, value: 23, label: "Information", color: "bg-green-50", bgColor: "bg-white" },
+    { icon: <CheckCircle className="w-6 h-6 text-green-600" />, value: 12, label: "Read", color: "bg-green-50", bgColor: "bg-white" }
   ]
 
   const notifications = [
-    { 
-      id: 1, 
-      title: "Budget Committee Meeting Scheduled", 
+    {
+      id: 1,
+      title: "Budget Committee Meeting Scheduled",
       message: "The budget committee meeting has been scheduled for tomorrow at 10:00 AM in Conference Room A.",
       type: "Meeting",
       priority: "High",
@@ -25,9 +25,9 @@ export default function NotificationsPage() {
       time: "2 hours ago",
       read: false
     },
-    { 
-      id: 2, 
-      title: "Document Approval Required", 
+    {
+      id: 2,
+      title: "Document Approval Required",
       message: "The Parliamentary Budget Report 2024 requires your approval before publication.",
       type: "Approval",
       priority: "Urgent",
@@ -35,9 +35,9 @@ export default function NotificationsPage() {
       time: "4 hours ago",
       read: false
     },
-    { 
-      id: 3, 
-      title: "System Maintenance Notice", 
+    {
+      id: 3,
+      title: "System Maintenance Notice",
       message: "Scheduled system maintenance will occur this weekend from 2:00 AM to 6:00 AM.",
       type: "System",
       priority: "Medium",
@@ -45,9 +45,9 @@ export default function NotificationsPage() {
       time: "1 day ago",
       read: true
     },
-    { 
-      id: 4, 
-      title: "New Staff Member Added", 
+    {
+      id: 4,
+      title: "New Staff Member Added",
       message: "David Kiprotich has been added to the Finance Department team.",
       type: "Staff",
       priority: "Low",
@@ -68,29 +68,17 @@ export default function NotificationsPage() {
   }
 
   const getTypeColor = (type: string) => {
-    switch (type) {
-      case "Meeting": return "text-blue-800 bg-blue-100 border border-blue-200"
-      case "Approval": return "text-green-800 bg-green-100 border border-green-200"
-      case "System": return "text-purple-800 bg-purple-100 border border-purple-200"
-      case "Staff": return "text-orange-800 bg-orange-100 border border-orange-200"
-      default: return "text-gray-800 bg-gray-100 border border-gray-200"
-    }
+    return "text-gray-700 bg-white border border-gray-200 shadow-sm"
   }
 
   const getPriorityColor = (priority: string) => {
-    switch (priority) {
-      case "Urgent": return "text-red-800 bg-red-100 border border-red-200"
-      case "High": return "text-orange-800 bg-orange-100 border border-orange-200"
-      case "Medium": return "text-yellow-800 bg-yellow-100 border border-yellow-200"
-      case "Low": return "text-green-800 bg-green-100 border border-green-200"
-      default: return "text-gray-800 bg-gray-100 border border-gray-200"
-    }
+    return "text-gray-700 bg-white border border-gray-200 shadow-sm"
   }
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="flex h-screen bg-white overflow-hidden">
       <Sidebar />
-      <main className="flex-1 p-4 md:p-8">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto h-full scrollbar-hide">
         <div className="mb-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
             <div>
@@ -101,7 +89,7 @@ export default function NotificationsPage() {
               <div className="flex items-center text-sm text-gray-500 bg-white px-4 py-2 rounded-full shadow-sm">
                 <span className="text-gray-700">Home</span>
                 <span className="mx-2">/</span>
-                <span className="text-blue-600 font-medium">Notifications</span>
+                <span className="text-green-600 font-medium">Notifications</span>
               </div>
               <button className="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-2xl font-medium hover:shadow-lg transition-all duration-200 flex items-center">
                 <CheckCircle className="w-5 h-5 mr-2" />
@@ -127,7 +115,7 @@ export default function NotificationsPage() {
           </div>
 
           <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
-            <div className="p-4 md:p-6 border-b border-gray-100 bg-gradient-to-r from-green-50 to-emerald-50">
+            <div className="p-4 md:p-6 border-b border-gray-100 bg-white">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
                   <div className="relative w-full sm:w-auto">
@@ -137,13 +125,13 @@ export default function NotificationsPage() {
                       placeholder="Search notifications..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-12 pr-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white shadow-sm w-full sm:w-80"
+                      className="pl-12 pr-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-white shadow-sm w-full sm:w-80"
                     />
                   </div>
                   <select
                     value={selectedType}
                     onChange={(e) => setSelectedType(e.target.value)}
-                    className="px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white shadow-sm w-full sm:w-auto"
+                    className="px-4 py-3 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 bg-white shadow-sm w-full sm:w-auto"
                   >
                     <option value="">All Types</option>
                     <option value="Meeting">Meeting</option>
@@ -162,7 +150,7 @@ export default function NotificationsPage() {
             <div className="p-4 md:p-6">
               <div className="space-y-4">
                 {notifications.map((notification) => (
-                  <div key={notification.id} className={`p-6 rounded-2xl border transition-all duration-200 hover:shadow-lg ${notification.read ? 'bg-gray-50 border-gray-200' : 'bg-gradient-to-r from-blue-50 to-white border-blue-200'}`}>
+                  <div key={notification.id} className={`p-6 rounded-2xl border transition-all duration-200 hover:shadow-lg ${notification.read ? 'bg-gray-50 border-gray-200' : 'bg-white border-green-200 shadow-sm'}`}>
                     <div className="flex items-start justify-between">
                       <div className="flex items-start space-x-4 flex-1">
                         <div className={`p-3 rounded-2xl ${getTypeColor(notification.type)} flex items-center justify-center`}>
@@ -174,7 +162,7 @@ export default function NotificationsPage() {
                               {notification.title}
                             </h3>
                             {!notification.read && (
-                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                             )}
                           </div>
                           <p className={`mb-3 ${notification.read ? 'text-gray-500' : 'text-gray-700'}`}>

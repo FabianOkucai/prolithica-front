@@ -8,16 +8,16 @@ export default function DocumentsPage() {
   const [selectedCategory, setSelectedCategory] = useState("")
 
   const stats = [
-    { icon: <FileText className="w-6 h-6 text-gray-700" />, value: 1247, label: "Total Documents", color: "bg-white", bgColor: "bg-gray-50" },
-    { icon: <Folder className="w-6 h-6 text-gray-700" />, value: 24, label: "Categories", color: "bg-white", bgColor: "bg-gray-50" },
-    { icon: <Upload className="w-6 h-6 text-gray-700" />, value: 156, label: "This Month", color: "bg-white", bgColor: "bg-gray-50" },
-    { icon: <Download className="w-6 h-6 text-gray-700" />, value: 892, label: "Downloads", color: "bg-white", bgColor: "bg-gray-50" }
+    { icon: <FileText className="w-6 h-6 text-green-600" />, value: 1247, label: "Total Documents", color: "bg-green-50", bgColor: "bg-white" },
+    { icon: <Folder className="w-6 h-6 text-green-600" />, value: 24, label: "Categories", color: "bg-green-50", bgColor: "bg-white" },
+    { icon: <Upload className="w-6 h-6 text-green-600" />, value: 156, label: "This Month", color: "bg-green-50", bgColor: "bg-white" },
+    { icon: <Download className="w-6 h-6 text-green-600" />, value: 892, label: "Downloads", color: "bg-green-50", bgColor: "bg-white" }
   ]
 
   const documents = [
-    { 
-      id: 1, 
-      name: "Budget Allocation Report 2024", 
+    {
+      id: 1,
+      name: "Budget Allocation Report 2024",
       type: "PDF",
       size: "2.4 MB",
       category: "Budget",
@@ -25,9 +25,9 @@ export default function DocumentsPage() {
       uploadDate: "Dec 10, 2024",
       downloads: 45
     },
-    { 
-      id: 2, 
-      name: "Parliamentary Session Minutes", 
+    {
+      id: 2,
+      name: "Parliamentary Session Minutes",
       type: "DOCX",
       size: "1.8 MB",
       category: "Minutes",
@@ -35,9 +35,9 @@ export default function DocumentsPage() {
       uploadDate: "Dec 9, 2024",
       downloads: 23
     },
-    { 
-      id: 3, 
-      name: "Committee Guidelines", 
+    {
+      id: 3,
+      name: "Committee Guidelines",
       type: "PDF",
       size: "956 KB",
       category: "Guidelines",
@@ -45,9 +45,9 @@ export default function DocumentsPage() {
       uploadDate: "Dec 8, 2024",
       downloads: 67
     },
-    { 
-      id: 4, 
-      name: "Financial Audit Report", 
+    {
+      id: 4,
+      name: "Financial Audit Report",
       type: "XLSX",
       size: "3.2 MB",
       category: "Finance",
@@ -59,27 +59,21 @@ export default function DocumentsPage() {
 
   const getFileIcon = (type: string) => {
     switch (type) {
-      case "PDF": return <FileText className="w-5 h-5 text-red-600" />
-      case "DOCX": return <FileText className="w-5 h-5 text-blue-600" />
+      case "PDF": return <FileText className="w-5 h-5 text-black600" />
+      case "DOCX": return <FileText className="w-5 h-5 text-green-600" />
       case "XLSX": return <FileText className="w-5 h-5 text-green-600" />
       default: return <FileText className="w-5 h-5 text-gray-600" />
     }
   }
 
   const getCategoryColor = (category: string) => {
-    switch (category) {
-      case "Budget": return "text-blue-800 bg-blue-100 border border-blue-200"
-      case "Minutes": return "text-green-800 bg-green-100 border border-green-200"
-      case "Guidelines": return "text-purple-800 bg-purple-100 border border-purple-200"
-      case "Finance": return "text-orange-800 bg-orange-100 border border-orange-200"
-      default: return "text-gray-800 bg-gray-100 border border-gray-200"
-    }
+    return "text-gray-700 bg-white border border-gray-200 shadow-sm"
   }
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="flex h-screen bg-white overflow-hidden">
       <Sidebar />
-      <main className="flex-1 p-4 md:p-8">
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto h-full scrollbar-hide">
         <div className="mb-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
             <div>
@@ -90,7 +84,7 @@ export default function DocumentsPage() {
               <div className="flex items-center text-sm text-gray-500 bg-white px-4 py-2 rounded-full shadow-sm">
                 <span className="text-gray-700">Home</span>
                 <span className="mx-2">/</span>
-                <span className="text-blue-600 font-medium">Documents</span>
+                <span className="text-green-600 font-medium">Documents</span>
               </div>
               <button className="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-2xl font-medium hover:shadow-lg transition-all duration-200 flex items-center">
                 <Upload className="w-5 h-5 mr-2" />
@@ -116,7 +110,7 @@ export default function DocumentsPage() {
           </div>
 
           <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
-            <div className="p-4 md:p-6 border-b border-gray-100 bg-gradient-to-r from-green-50 to-emerald-50">
+            <div className="p-4 md:p-6 border-b border-gray-100 bg-white">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
                   <div className="relative w-full sm:w-auto">
@@ -150,15 +144,15 @@ export default function DocumentsPage() {
 
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gradient-to-r from-blue-50 to-blue-100">
+                <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Document</th>
-                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Category</th>
-                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Size</th>
-                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Uploaded By</th>
-                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Date</th>
-                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Downloads</th>
-                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-blue-700 uppercase tracking-wider">Actions</th>
+                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Document</th>
+                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Category</th>
+                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Size</th>
+                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Uploaded By</th>
+                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Date</th>
+                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Downloads</th>
+                    <th className="px-4 md:px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-100">
@@ -166,7 +160,7 @@ export default function DocumentsPage() {
                     <tr key={doc.id} className="hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 transition-all duration-200">
                       <td className="px-4 md:px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
-                          <div className="w-10 h-10 bg-gradient-to-r from-blue-100 to-blue-200 rounded-2xl flex items-center justify-center text-lg mr-4 shadow-sm">
+                          <div className="w-10 h-10 bg-green-50 rounded-2xl flex items-center justify-center text-lg mr-4 shadow-sm">
                             {getFileIcon(doc.type)}
                           </div>
                           <div>

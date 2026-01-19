@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import { DataProvider } from '@/contexts/DataContext'
+import { AuthProvider } from '@/contexts/AuthContext'
+import { StorageProvider } from '@/contexts/StorageContext'
 
 export const metadata: Metadata = {
   title: 'Parliament Workflow App',
@@ -18,11 +20,15 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className="h-full font-sf antialiased bg-gray-50 text-gray-900">
+      <body className="h-full font-sf antialiased bg-white text-black" id="app-body">
         <DataProvider>
-          <div className="min-h-full">
-            {children}
-          </div>
+          <StorageProvider>
+            <AuthProvider>
+              <div className="min-h-full">
+                {children}
+              </div>
+            </AuthProvider>
+          </StorageProvider>
         </DataProvider>
       </body>
     </html>

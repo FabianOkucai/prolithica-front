@@ -26,10 +26,14 @@ export interface Project {
   id: string
   name: string
   description: string
-  status: 'Active' | 'Completed' | 'On Hold'
+  status: 'Active' | 'Completed' | 'On Hold' | 'Planning' | 'In Progress' | 'Overdue'
   teamId: string
-  startDate: string
+  startDate?: string
+  deadline: string
   progress: number
+  priority: 'Low' | 'Medium' | 'High'
+  category: string
+  team: string[] // Array of member initials/names for display
 }
 
 export const employees: Employee[] = [
@@ -53,10 +57,11 @@ export const teams: Team[] = [
 ]
 
 export const projects: Project[] = [
-  { id: '1', name: 'Annual Budget Review', description: 'Comprehensive review of the annual parliamentary budget', status: 'Active', teamId: '1', startDate: '2024-01-15', progress: 65 },
-  { id: '2', name: 'Financial Audit 2024', description: 'Complete financial audit for the current fiscal year', status: 'Active', teamId: '2', startDate: '2024-02-01', progress: 40 },
-  { id: '3', name: 'Legal Compliance Framework', description: 'Develop new legal compliance procedures', status: 'Active', teamId: '3', startDate: '2024-01-20', progress: 80 }
+  { id: '1', name: 'Annual Budget Review', description: 'Comprehensive review of the annual parliamentary budget', status: 'In Progress', teamId: '1', startDate: '2024-01-15', deadline: '2024-12-15', progress: 65, priority: 'High', category: 'Finance', team: ['JM', 'PK', 'AB'] },
+  { id: '2', name: 'Financial Audit 2024', description: 'Complete financial audit for the current fiscal year', status: 'In Progress', teamId: '2', startDate: '2024-02-01', deadline: '2024-12-31', progress: 40, priority: 'High', category: 'Finance', team: ['SW', 'LW', 'CD'] },
+  { id: '3', name: 'Legal Compliance Framework', description: 'Develop new legal compliance procedures', status: 'Completed', teamId: '3', startDate: '2024-01-20', deadline: '2024-06-30', progress: 100, priority: 'Medium', category: 'Legal', team: ['DK', 'RO'] }
 ]
+
 
 export const getEmployeeById = (id: string) => employees.find(emp => emp.id === id)
 export const getEmployeesByTeam = (teamId: string) => {

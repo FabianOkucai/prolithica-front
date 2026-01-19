@@ -26,16 +26,16 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={ref}
             className={cn(
-              "w-full px-4 py-3 rounded-apple border border-gray-200 bg-white placeholder-gray-400 transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 focus:outline-none",
+              "w-full px-4 py-3 rounded-apple border border-gray-200 bg-white placeholder-gray-400 transition-all duration-200 focus:border-green-500 focus:ring-2 focus:ring-green-100 focus:outline-none",
               icon && "pl-10",
-              error && "border-red-300 focus:border-red-500 focus:ring-red-100",
+              error && "border-green-300 focus:border-green-500 focus:ring-red-100",
               className
             )}
             {...props}
           />
         </div>
         {error && (
-          <p className="text-sm text-red-600">{error}</p>
+          <p className="text-sm text-black600">{error}</p>
         )}
       </div>
     )
